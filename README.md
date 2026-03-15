@@ -13,7 +13,7 @@
 
   <!-- Social & Contact -->
   <p>
-    <a href="https://linkedin.com/in/syed-wajahat-hussain-kazmi"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white&label=Connect" alt="LinkedIn"></a>
+    <a href="https://linkedin.com/in/syed-wajahat-b37693301"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white&label=Connect" alt="LinkedIn"></a>
     <a href="mailto:syedwajahat764@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white&label=Email" alt="Email"></a>
     <a href="tel:+923010059719"><img src="https://img.shields.io/badge/Phone-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&label=Call" alt="Phone"></a>
   </p>
@@ -44,114 +44,6 @@
 Dynamic **Computer Science** student with **6+ years** of real-world IT & ERP experience. Passionate about optimizing systems, automating processes, and turning data into actionable insights. Certified in **Modern AI**, **Cybersecurity**, and **Networking**. 
 
 Strong analytical thinker who loves solving complex problems and delivering results in fast-paced environments.
-
----
-
-### 🎮 Snake Game 🐍 – Play Right Here! (After Tech Stack)
-<div style="background: linear-gradient(135deg, #0f0f0f, #1a1a2e); padding: 30px; border-radius: 25px; max-width: 460px; margin: 40px auto; box-shadow: 0 0 35px rgba(0, 255, 157, 0.4); text-align: center; border: 3px solid #00ff9d;">
-
-  <h3 style="color:#00ff9d; margin-bottom:12px;">🐍 Classic Snake Game</h3>
-  <p style="color:#ffffff; font-size:15px;">Use <strong>↑ ↓ ← → Arrow Keys</strong> to control • Eat red food to grow • Built to showcase my coding & logic skills!</p>
-
-  <canvas id="snakeCanvas" width="400" height="400" style="border: 5px solid #00ff9d; background:#111; border-radius:12px; box-shadow: 0 0 20px #00ff9d;"></canvas>
-
-  <p style="color:#fff; font-size:22px; margin:18px 0 8px;">Score: <span id="score" style="color:#00ff9d; font-weight:bold;">0</span></p>
-
-  <div id="gameStatus" style="color:#ff3366; font-size:19px; min-height:48px;"></div>
-
-  <button onclick="resetGame()" style="padding:12px 28px; background:#00ff9d; color:#000; border:none; border-radius:10px; font-weight:bold; cursor:pointer; font-size:16px;">Restart Game</button>
-
-</div>
-
-<script>
-  const canvas = document.getElementById('snakeCanvas');
-  const ctx = canvas.getContext('2d');
-  const GRID = 20;
-  const TILE = 20;
-
-  let snake, foodX, foodY, dx, dy, score, gameInterval, isGameOver;
-
-  function placeFood() {
-    do {
-      foodX = Math.floor(Math.random() * TILE);
-      foodY = Math.floor(Math.random() * TILE);
-    } while (snake.some(s => s.x === foodX && s.y === foodY));
-  }
-
-  function draw() {
-    ctx.fillStyle = '#111111';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = '#00ff9d';
-    snake.forEach(part => {
-      ctx.fillRect(part.x * GRID, part.y * GRID, GRID - 2, GRID - 2);
-    });
-
-    ctx.fillStyle = '#ff3366';
-    ctx.beginPath();
-    ctx.arc(foodX * GRID + GRID/2, foodY * GRID + GRID/2, GRID/2 - 3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function update() {
-    if (isGameOver) return;
-
-    const head = { x: snake[0].x + dx, y: snake[0].y + dy };
-
-    if (head.x < 0 || head.x >= TILE || head.y < 0 || head.y >= TILE || snake.some(s => s.x === head.x && s.y === head.y)) {
-      gameOver();
-      return;
-    }
-
-    snake.unshift(head);
-
-    if (head.x === foodX && head.y === foodY) {
-      score += 10;
-      document.getElementById('score').textContent = score;
-      placeFood();
-    } else {
-      snake.pop();
-    }
-
-    draw();
-  }
-
-  function gameOver() {
-    isGameOver = true;
-    clearInterval(gameInterval);
-    document.getElementById('gameStatus').innerHTML = `💥 GAME OVER!<br>Final Score: ${score}`;
-  }
-
-  function changeDirection(e) {
-    if (isGameOver) return;
-    switch (e.key) {
-      case 'ArrowLeft':  if (dx !== 1) { dx = -1; dy = 0; } break;
-      case 'ArrowUp':    if (dy !== 1) { dx = 0; dy = -1; } break;
-      case 'ArrowRight': if (dx !== -1) { dx = 1; dy = 0; } break;
-      case 'ArrowDown':  if (dy !== -1) { dx = 0; dy = 1; } break;
-    }
-  }
-
-  function startGame() {
-    snake = [{x:13,y:10}, {x:12,y:10}, {x:11,y:10}];
-    dx = 1; dy = 0;
-    score = 0;
-    isGameOver = false;
-    document.getElementById('score').textContent = score;
-    document.getElementById('gameStatus').innerHTML = '';
-    placeFood();
-    draw();
-    if (gameInterval) clearInterval(gameInterval);
-    gameInterval = setInterval(update, 130);
-  }
-
-  function resetGame() {
-    startGame();
-  }
-
-  document.addEventListener('keydown', changeDirection);
-  window.addEventListener('load', startGame);
-</script>
 
 ---
 
@@ -227,6 +119,6 @@ Strong analytical thinker who loves solving complex problems and delivering resu
   </p>
 
   <br>
-  <img src="https://img.shields.io/badge/Thank%20You%20for%20Visiting-00ff9d?style=for-the-badge" alt="Thank You">
+  <img src="https://img.shields.io/badge/Thank%20You%20for%20Visiting-00ff9d?style=for-the-badge" alt="Thank You for Visiting">
 
 </div>
