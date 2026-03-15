@@ -1,13 +1,13 @@
 <div align="center">
 
-  <!-- 🔥 Animated Typing Header (Most Beautiful Animation at Start) -->
+  <!-- 🔥 Most Beautiful Animated Typing Header -->
   <img src="https://readme-typing-svg.herokuapp.com?font=Inter&weight=700&size=38&pause=900&color=00ff9d&center=true&vCenter=true&width=850&lines=👋+Hey+there!;I'm+Syed+Wajahat+Hussain+Kazmi;Final-Semester+Computer+Science+Student;IT+Support+%26+ERP+Specialist;AI+%26+Data+Enthusiast;Open+to+Work+%F0%9F%9A%80" alt="Animated Typing - Syed Wajahat Hussain Kazmi">
 
   <br><br>
 
   <h3>
     <span style="background: linear-gradient(90deg, #00bfff, #00ff9d, #ff00cc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.8rem;">
-      🚀 Seeking Entry-Level Roles in IT • Data Analysis • AI • ERP
+      🚀 IT Specialist | Data Analyst | AI & ML | ERP | CRM
     </span>
   </h3>
 
@@ -34,7 +34,7 @@
   </p>
 
   <img src="https://img.shields.io/badge/🌟-Open%20To%20Work-00ff9d?style=for-the-badge" alt="Open to Work">
-  <img src="https://img.shields.io/badge/📍-Lahore,%20Pakistan-FF6F00?style=for-the-badge" alt="Location">
+  <img src="https://img.shields.io/badge/📍-Muzaffarabad,%20Pakistan-FF6F00?style=for-the-badge" alt="Location">
 
 </div>
 
@@ -47,49 +47,110 @@ Strong analytical thinker who loves solving complex problems and delivering resu
 
 ---
 
-### 🎮 Python Game Display – Play Right Here! (Below Introduction)
+### 🎮 Snake Game 🐍 – Play Right Here! (After Tech Stack)
+<div style="background: linear-gradient(135deg, #0f0f0f, #1a1a2e); padding: 30px; border-radius: 25px; max-width: 460px; margin: 40px auto; box-shadow: 0 0 35px rgba(0, 255, 157, 0.4); text-align: center; border: 3px solid #00ff9d;">
 
-<div style="background: linear-gradient(135deg, #0f0f0f, #1a1a2e); padding: 25px; border-radius: 20px; max-width: 420px; margin: 30px auto; box-shadow: 0 0 30px rgba(0, 255, 157, 0.3); text-align: center; border: 2px solid #00ff9d;">
-  
-  <h3 style="color:#00ff9d; margin-bottom:10px;">🐍 Python-Inspired Number Guessing Game</h3>
-  <p style="color:#ffffff; font-size:14px;">I thought of a number between <strong>1 and 100</strong>.<br>Can you guess it? (Demo powered by my Python skills)</p>
-  
-  <input id="guessInput" type="number" min="1" max="100" placeholder="Enter your guess" 
-         style="padding:12px; width:70%; border-radius:10px; border:none; font-size:18px; background:#222; color:#fff; text-align:center;">
-  
-  <button onclick="checkGuess()" 
-          style="margin-top:10px; padding:12px 25px; background:#00ff9d; color:#000; border:none; border-radius:10px; font-weight:bold; cursor:pointer; font-size:16px;">
-    GUESS 🚀
-  </button>
-  
-  <p id="result" style="margin-top:15px; font-size:18px; font-weight:bold; min-height:28px;"></p>
-  <p id="attempts" style="color:#aaa; font-size:14px;">Attempts: <span id="count">0</span></p>
+  <h3 style="color:#00ff9d; margin-bottom:12px;">🐍 Classic Snake Game</h3>
+  <p style="color:#ffffff; font-size:15px;">Use <strong>↑ ↓ ← → Arrow Keys</strong> to control • Eat red food to grow • Built to showcase my coding & logic skills!</p>
+
+  <canvas id="snakeCanvas" width="400" height="400" style="border: 5px solid #00ff9d; background:#111; border-radius:12px; box-shadow: 0 0 20px #00ff9d;"></canvas>
+
+  <p style="color:#fff; font-size:22px; margin:18px 0 8px;">Score: <span id="score" style="color:#00ff9d; font-weight:bold;">0</span></p>
+
+  <div id="gameStatus" style="color:#ff3366; font-size:19px; min-height:48px;"></div>
+
+  <button onclick="resetGame()" style="padding:12px 28px; background:#00ff9d; color:#000; border:none; border-radius:10px; font-weight:bold; cursor:pointer; font-size:16px;">Restart Game</button>
 
 </div>
 
 <script>
-  let secretNumber = Math.floor(Math.random() * 100) + 1;
-  let attempts = 0;
-  function checkGuess() {
-    const guess = parseInt(document.getElementById('guessInput').value);
-    attempts++;
-    document.getElementById('count').innerText = attempts;
-    const result = document.getElementById('result');
-    if (isNaN(guess) || guess < 1 || guess > 100) {
-      result.style.color = '#ff5555';
-      result.innerHTML = '❌ Please enter a number between 1-100';
-    } else if (guess < secretNumber) {
-      result.style.color = '#ffcc00';
-      result.innerHTML = '📉 Too low! Try higher';
-    } else if (guess > secretNumber) {
-      result.style.color = '#ffcc00';
-      result.innerHTML = '📈 Too high! Try lower';
+  const canvas = document.getElementById('snakeCanvas');
+  const ctx = canvas.getContext('2d');
+  const GRID = 20;
+  const TILE = 20;
+
+  let snake, foodX, foodY, dx, dy, score, gameInterval, isGameOver;
+
+  function placeFood() {
+    do {
+      foodX = Math.floor(Math.random() * TILE);
+      foodY = Math.floor(Math.random() * TILE);
+    } while (snake.some(s => s.x === foodX && s.y === foodY));
+  }
+
+  function draw() {
+    ctx.fillStyle = '#111111';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#00ff9d';
+    snake.forEach(part => {
+      ctx.fillRect(part.x * GRID, part.y * GRID, GRID - 2, GRID - 2);
+    });
+
+    ctx.fillStyle = '#ff3366';
+    ctx.beginPath();
+    ctx.arc(foodX * GRID + GRID/2, foodY * GRID + GRID/2, GRID/2 - 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function update() {
+    if (isGameOver) return;
+
+    const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+
+    if (head.x < 0 || head.x >= TILE || head.y < 0 || head.y >= TILE || snake.some(s => s.x === head.x && s.y === head.y)) {
+      gameOver();
+      return;
+    }
+
+    snake.unshift(head);
+
+    if (head.x === foodX && head.y === foodY) {
+      score += 10;
+      document.getElementById('score').textContent = score;
+      placeFood();
     } else {
-      result.style.color = '#00ff9d';
-      result.innerHTML = `🎉 Correct! It was ${secretNumber}<br><small>You won in ${attempts} attempts!</small>`;
-      document.getElementById('guessInput').disabled = true;
+      snake.pop();
+    }
+
+    draw();
+  }
+
+  function gameOver() {
+    isGameOver = true;
+    clearInterval(gameInterval);
+    document.getElementById('gameStatus').innerHTML = `💥 GAME OVER!<br>Final Score: ${score}`;
+  }
+
+  function changeDirection(e) {
+    if (isGameOver) return;
+    switch (e.key) {
+      case 'ArrowLeft':  if (dx !== 1) { dx = -1; dy = 0; } break;
+      case 'ArrowUp':    if (dy !== 1) { dx = 0; dy = -1; } break;
+      case 'ArrowRight': if (dx !== -1) { dx = 1; dy = 0; } break;
+      case 'ArrowDown':  if (dy !== -1) { dx = 0; dy = 1; } break;
     }
   }
+
+  function startGame() {
+    snake = [{x:13,y:10}, {x:12,y:10}, {x:11,y:10}];
+    dx = 1; dy = 0;
+    score = 0;
+    isGameOver = false;
+    document.getElementById('score').textContent = score;
+    document.getElementById('gameStatus').innerHTML = '';
+    placeFood();
+    draw();
+    if (gameInterval) clearInterval(gameInterval);
+    gameInterval = setInterval(update, 130);
+  }
+
+  function resetGame() {
+    startGame();
+  }
+
+  document.addEventListener('keydown', changeDirection);
+  window.addEventListener('load', startGame);
 </script>
 
 ---
@@ -162,7 +223,7 @@ Strong analytical thinker who loves solving complex problems and delivering resu
   <p>
     <strong>📧 syedwajahat764@gmail.com</strong><br>
     <strong>📱 +92 301 0059719</strong><br>
-    <strong>📍 Lahore, Pakistan</strong>
+    <strong>📍 Muzaffarabad, Pakistan</strong>
   </p>
 
   <br>
